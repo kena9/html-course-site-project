@@ -19,6 +19,9 @@
         <span>HTML<small>The backbone of the web</small></span>
       </a>
       <!-- Keep the same six menu links on every page. -->
+      <!-- Phone menu: this checkbox and label make the Menu button. CSS shows the links when it is checked, so no extra JS file is needed. -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Show or hide the main menu">
+      <label for="menu-toggle" class="menu-button" aria-hidden="true">&#9776; Menu</label>
       <nav aria-label="Main navigation">
         <ul class="nav-list">
             <li><a href="index.html">Home</a></li>
@@ -49,7 +52,7 @@
         <p><a href="https://home.cern/science/computing/the-birth-of-the-web">Read CERN's history of the web &rarr;</a></p>
       </div>
       <figure class="portrait">
-        <img src="images/tim-berners-lee.png" width="386" height="545" alt="Portrait of Tim Berners-Lee, inventor of the World Wide Web.">
+        <img src="images/tim-berners-lee.png" loading="lazy" width="386" height="545" alt="Portrait of Tim Berners-Lee, inventor of the World Wide Web.">
         <figcaption>Tim Berners-Lee. Image reused from slide 8 of the Assignment 1 presentation.</figcaption>
       </figure>
     </section>
@@ -59,21 +62,22 @@
       <h2 id="timeline-title">From early tags to a shared standard</h2>
       <p>Each stage responded to a growing web: more browsers, richer documents, and eventually web applications.</p>
       <!-- This table compares historical data. -->
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable HTML history table">
+      <!-- table-cards: on phones each row turns into a card, and data-label gives each cell its column name. -->
+      <div class="table-wrap table-cards" tabindex="0" role="region" aria-label="Scrollable HTML history table">
         <table>
           <caption>Selected milestones in HTML's development</caption>
           <thead>
             <tr><th scope="col">Year</th><th scope="col">Milestone</th><th scope="col">Why it mattered</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">1991</th><td>Early HTML documentation</td><td>Described elements for linked documents.</td></tr>
-            <tr><th scope="row">1995</th><td>HTML 2.0</td><td>RFC 1866 documented shared practice, including links and forms.</td></tr>
-            <tr><th scope="row">1997</th><td>HTML 3.2 and HTML 4.0</td><td>HTML 3.2 standardized common features such as tables. HTML 4 emphasized accessibility and separation of structure and presentation.</td></tr>
-            <tr><th scope="row">1999</th><td>HTML 4.01</td><td>Refined HTML 4.0 and became an important foundation for later work.</td></tr>
-            <tr><th scope="row">2000</th><td>XHTML 1.0</td><td>Reformulated HTML 4 using XML's stricter syntax.</td></tr>
-            <tr><th scope="row">2004</th><td>WHATWG formed</td><td>Apple, Mozilla, and Opera supported continued development of HTML for web applications.</td></tr>
-            <tr><th scope="row">2014</th><td>HTML5 Recommendation</td><td>W3C published the HTML5 Recommendation on October 28, including semantic elements and native media.</td></tr>
-            <tr><th scope="row">2019</th><td>W3C&ndash;WHATWG agreement</td><td>The organizations agreed to collaborate on a single development stream for HTML and the DOM.</td></tr>
+            <tr><th scope="row" data-label="Year">1991</th><td data-label="Milestone">Early HTML documentation</td><td data-label="Why it mattered">Described elements for linked documents.</td></tr>
+            <tr><th scope="row" data-label="Year">1995</th><td data-label="Milestone">HTML 2.0</td><td data-label="Why it mattered">RFC 1866 documented shared practice, including links and forms.</td></tr>
+            <tr><th scope="row" data-label="Year">1997</th><td data-label="Milestone">HTML 3.2 and HTML 4.0</td><td data-label="Why it mattered">HTML 3.2 standardized common features such as tables. HTML 4 emphasized accessibility and separation of structure and presentation.</td></tr>
+            <tr><th scope="row" data-label="Year">1999</th><td data-label="Milestone">HTML 4.01</td><td data-label="Why it mattered">Refined HTML 4.0 and became an important foundation for later work.</td></tr>
+            <tr><th scope="row" data-label="Year">2000</th><td data-label="Milestone">XHTML 1.0</td><td data-label="Why it mattered">Reformulated HTML 4 using XML's stricter syntax.</td></tr>
+            <tr><th scope="row" data-label="Year">2004</th><td data-label="Milestone">WHATWG formed</td><td data-label="Why it mattered">Apple, Mozilla, and Opera supported continued development of HTML for web applications.</td></tr>
+            <tr><th scope="row" data-label="Year">2014</th><td data-label="Milestone">HTML5 Recommendation</td><td data-label="Why it mattered">W3C published the HTML5 Recommendation on October 28, including semantic elements and native media.</td></tr>
+            <tr><th scope="row" data-label="Year">2019</th><td data-label="Milestone">W3C&ndash;WHATWG agreement</td><td data-label="Why it mattered">The organizations agreed to collaborate on a single development stream for HTML and the DOM.</td></tr>
           </tbody>
         </table>
       </div>
@@ -106,7 +110,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>This is a class project for <a href="https://ksuweb.github.io/IT3203/">IT 3203: Web Development</a>.</p>
-      <p>HTML research &middot; Milestone 1</p>
+      <p>HTML research &middot; Milestone 3</p>
     </div>
   </footer>
 </body>
