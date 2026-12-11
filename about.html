@@ -21,6 +21,9 @@
       </a>
 
       <!-- The same menu appears on every page. -->
+      <!-- Phone menu: this checkbox and label make the Menu button. CSS shows the links when it is checked, so no extra JS file is needed. -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Show or hide the main menu">
+      <label for="menu-toggle" class="menu-button" aria-hidden="true">&#9776; Menu</label>
       <nav aria-label="Main navigation">
         <ul class="nav-list">
           <li><a href="index.html">Home</a></li>
@@ -38,7 +41,7 @@
   <main id="main-content" class="container" tabindex="-1">
     <header class="page-heading">
       <p class="eyebrow">05 &middot; About me &amp; the project</p>
-      <h1>A breif overview of the creator</h1>
+      <h1>A brief overview of the creator</h1>
       <p class="lead">
         An Information Technology student interested in cybersecurity
         and cloud infrastructure.
@@ -96,8 +99,9 @@
         <h2 id="project-title">About this project</h2>
         <p>
           This educational site is a class project for IT 3203:
-          Web Development. Milestone 1 turns the Assignment 1 HTML
-          research presentation into a website.
+          Web Development. Milestone 1 turned the Assignment 1 HTML
+          research presentation into a website, Milestone 2 added the quiz,
+          and Milestone 3 makes every page work on tablets and phones.
         </p>
         <p>
           The project shows HTML's evolution and its core concepts
@@ -115,11 +119,12 @@
       <div>
         <h2 id="skills-title">Skills practiced in this project</h2>
         <ul>
-          <li>Organizing research into six linked HTML pages.</li>
+          <li>Organizing research into seven linked HTML pages.</li>
           <li>Using semantic headings, lists, images, and tables.</li>
           <li>Styling pages with one shared CSS file.</li>
           <li>Arranging content with Flexbox and Grid.</li>
           <li>Adding keyboard focus styles and responsive layouts.</li>
+          <li>Writing media queries for tablet and phone screen sizes.</li>
           <li>Documenting the implementation with code comments.</li>
         </ul>
       </div>
@@ -157,7 +162,7 @@
           IT 3203: Web Development
         </a>.
       </p>
-      <p>HTML research &middot; Milestone 1</p>
+      <p>HTML research &middot; Milestone 3</p>
     </div>
   </footer>
 </body>
