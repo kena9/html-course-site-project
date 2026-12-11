@@ -545,13 +545,6 @@ tbody tr:last-child th, tbody tr:last-child td {
   color: #a53818;
 }
 
-/* ==========================================================
-   QUIZ PAGE STYLES (Milestone 2)
-   Used by quiz.html. These rules are added at the END of this file so
-   every page still shares one stylesheet. They reuse the site's colors,
-   fonts, and spacing: navy #142c3c, rust #a53818, teal #22615b.
-   ========================================================== */
-
 /* quiz.js shows and hides parts of the page with the hidden attribute.
    This rule makes sure hidden always wins, even on grid and flex elements. */
 [hidden] {
@@ -1150,12 +1143,6 @@ input[type="text"].is-wrong {
 .feedback a {
   font-weight: 700;
 }
-
-/* ==========================================================
-   RESPONSIVE AND MOBILE DESIGN (Milestone 3)
-   Desktop (over 900px) uses the styles above.
-   Tablet (601px-900px) and phone (600px and under) adjust them below.
-   ========================================================== */
 
 /* Menu button: it stays hidden on desktop and tablet, where the full menu fits. */
 .menu-button {
