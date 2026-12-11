@@ -545,59 +545,6 @@ tbody tr:last-child th, tbody tr:last-child td {
   color: #a53818;
 }
 
-/* A single breakpoint stacks columns and keeps navigation visible on phones. */
-@media (max-width: 760px) {
-  .container {
-    width: calc(100% - 2rem);
-  }
-
-  .header-inner {
-    align-items: flex-start;
-  }
-
-  .header-inner nav {
-    width: 100%;
-  }
-
-  .nav-list {
-    gap: 0.15rem;
-  }
-
-  .nav-list a {
-    padding: 0.5rem 0.6rem;
-  }
-
-  .hero, .two-column, .contents-list, .panel-grid, .concept-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .hero, .page-heading {
-    padding-top: 2.5rem;
-  }
-
-  .hero, .section {
-    padding-bottom: 2.5rem;
-  }
-
-  .milestones {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem 0;
-  }
-
-  .milestones li:nth-child(2) {
-    border-right: 0;
-  }
-
-  .portrait {
-    margin-left: 0;
-  }
-
-  th, td {
-    padding: 0.7rem;
-  }
-}
-
 /* ==========================================================
    QUIZ PAGE STYLES (Milestone 2)
    Used by quiz.html. These rules are added at the END of this file so
@@ -1204,8 +1151,210 @@ input[type="text"].is-wrong {
   font-weight: 700;
 }
 
-/* ---------- Small screens ---------- */
-@media (max-width: 760px) {
+/* ==========================================================
+   RESPONSIVE AND MOBILE DESIGN (Milestone 3)
+   Desktop (over 900px) uses the styles above.
+   Tablet (601px-900px) and phone (600px and under) adjust them below.
+   ========================================================== */
+
+/* Menu button: it stays hidden on desktop and tablet, where the full menu fits. */
+.menu-button {
+  display: none;
+}
+
+/* The menu checkbox is hidden visually but can still be reached with Tab. */
+.menu-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Tablet: 900px and under ---------- */
+@media (max-width: 900px) {
+  /* Page width: a smaller side margin gives the content more room. */
+  .container {
+    width: calc(100% - 3rem);
+  }
+
+  /* Header: the brand sits on its own row and the menu bar goes below it. */
+  .header-inner nav {
+    width: 100%;
+  }
+
+  /* Layout: the hero and two-column areas stack, because two columns get too narrow here. */
+  .hero, .two-column, .quiz-intro {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  /* Removing the default figure margin stops the code box from being cut off. */
+  .code-window {
+    margin: 0;
+  }
+
+  /* Portrait: it sits on the left under the text instead of floating in the middle. */
+  .portrait {
+    margin-left: 0;
+  }
+}
+
+/* ---------- Phone: 600px and under ---------- */
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 2rem);
+  }
+
+  /* Header: the brand and the Menu button share one row. */
+  .header-inner {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* Menu button: shown on phones, with a 44px minimum height so it is easy to tap. */
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 1px solid #142c3c;
+    border-radius: 5px;
+    color: #142c3c;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Keyboard focus: the outline shows on the button when the hidden checkbox has focus. */
+  .menu-toggle:focus-visible + .menu-button {
+    outline: 3px solid #a53818;
+    outline-offset: 3px;
+  }
+
+  /* Open state: the button turns navy so it is clear the menu is open. */
+  .menu-toggle:checked + .menu-button {
+    background: #142c3c;
+    color: #fff;
+  }
+
+  /* Menu links: hidden until the button is tapped, then shown as a full-width list. */
+  .header-inner nav {
+    display: none;
+  }
+
+  .menu-toggle:checked ~ nav {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-list a {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e4e8e5;
+    font-size: 1rem;
+  }
+
+  /* Layout: every grid becomes one column, and the spacing gets smaller. */
+  .contents-list, .panel-grid, .concept-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero, .page-heading {
+    padding-top: 2.5rem;
+  }
+
+  .hero, .section {
+    padding-bottom: 2.5rem;
+  }
+
+  .section {
+    padding-top: 2.5rem;
+  }
+
+  /* Headings: smaller so long words don't run off the screen. */
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  /* Buttons: full width so they are easy to hit with a thumb. */
+  .actions .button, .quiz-actions .button {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Code box: slightly smaller text so more of each line fits before it scrolls. */
+  pre {
+    padding: 1.1rem;
+    font-size: 0.8rem;
+  }
+
+  /* Milestones: two per row instead of four. */
+  .milestones {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem 0;
+  }
+
+  .milestones li:nth-child(2) {
+    border-right: 0;
+  }
+
+  /* Cap the portrait so it does not fill the whole screen. */
+  .portrait {
+    max-width: 280px;
+  }
+
+  /* Tables: less padding in each cell so more text fits. */
+  th, td {
+    padding: 0.7rem;
+  }
+
+  /* Table cards: each row becomes a card, and the column name shows above each value. */
+  .table-cards {
+    border: 0;
+    overflow: visible;
+  }
+
+  .table-cards thead {
+    display: none;
+  }
+
+  .table-cards caption {
+    border-radius: 6px;
+    margin-bottom: 1rem;
+  }
+
+  .table-cards tr {
+    display: block;
+    margin-bottom: 1rem;
+    border: 1px solid #cfd7d3;
+    border-radius: 6px;
+    background: #fffefa;
+  }
+
+  .table-cards th, .table-cards td {
+    display: block;
+    padding: 0.55rem 1rem;
+  }
+
+  .table-cards tbody tr:last-child th {
+    border-bottom: 1px solid #d6dcd9;
+  }
+
+  .table-cards [data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: #a53818;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Quiz facts: stacked in one column. */
   .quiz-facts {
     grid-template-columns: 1fr;
     gap: 1rem;
@@ -1216,12 +1365,7 @@ input[type="text"].is-wrong {
     border-right: 0;
   }
 
-  .quiz-intro {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  /* Compact one-row bar so it does not cover much of a small screen while sticky. */
+  /* Quiz bar: compact one-row bar, so it doesn't cover much of a small screen while it sticks to the top. */
   .quiz-bar {
     grid-template-columns: auto 1fr;
     gap: 1rem;
@@ -1234,6 +1378,35 @@ input[type="text"].is-wrong {
 
   .timer-value {
     font-size: 1.5rem;
+  }
+
+  /* Quiz cards: less padding so the answers get more room. */
+  .question {
+    padding: 1.1rem;
+  }
+
+  /* Answer choices: at least 44px tall, which is the usual minimum size for a touch target. */
+  .choice {
+    min-height: 44px;
+    padding: 0.85rem 1rem;
+  }
+
+  /* Radio buttons and checkboxes: a little bigger for fingers. */
+  .choice input {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  /* Text answers: full width, and 16px text so iPhones don't zoom in when you tap the box. */
+  input[type="text"] {
+    width: 100%;
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  /* Results: score and stats get smaller and use two columns. */
+  .score {
+    font-size: 3rem;
   }
 
   .result-stats {
@@ -1249,11 +1422,9 @@ input[type="text"].is-wrong {
     padding-left: 0;
   }
 
-  .score {
-    font-size: 3rem;
-  }
-
-  .question {
-    padding: 1.1rem;
+  /* Score chips: bigger so each one is easy to tap. */
+  .score-chips a {
+    min-height: 44px;
+    padding: 0.6rem 0.8rem;
   }
 }
