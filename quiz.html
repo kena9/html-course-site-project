@@ -19,6 +19,9 @@
         <span>HTML<small>The backbone of the web</small></span>
       </a>
       <!-- Keep the same seven menu links on every page. -->
+      <!-- Phone menu: this checkbox and label make the Menu button. CSS shows the links when it is checked, so no extra JS file is needed. -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Show or hide the main menu">
+      <label for="menu-toggle" class="menu-button" aria-hidden="true">&#9776; Menu</label>
       <nav aria-label="Main navigation">
         <ul class="nav-list">
             <li><a href="index.html">Home</a></li>
@@ -497,7 +500,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>This is a class project for <a href="https://ksuweb.github.io/IT3203/">IT 3203: Web Development</a>.</p>
-      <p>HTML research &middot; Milestone 2</p>
+      <p>HTML research &middot; Milestone 3</p>
     </div>
   </footer>
 
